@@ -1,5 +1,5 @@
 #!/bin/sh
 
-./build/demo
+./build/Release/demo
 
 

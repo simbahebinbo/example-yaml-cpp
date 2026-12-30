@@ -1,10 +1,7 @@
 #!/bin/sh
+set -e
 
-rm -rf build
-mkdir build
-cd build
-conan install .. --build=missing
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=./Release/generators/conan_toolchain.cmake -G Ninja ..
-cmake --build . --config Release
-cd ..
+conan install . --build=missing -s build_type=Release
+cmake --preset conan-release
+cmake --build --preset conan-release
 
